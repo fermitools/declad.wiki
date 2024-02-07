@@ -92,7 +92,7 @@ And a cron entry for the refresh, and probably an entry to start the service
 <pre>
 * * * * 0 /path/to/metacat_refresh.sh
 @reoobt /path/to/metacat_refresh.sh; /path/to/start.sh
-<pre>
+</pre>
 
 ### configure declad_config.yaml
 

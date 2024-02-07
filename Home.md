@@ -1,4 +1,4 @@
-Declad
+# Declad
 
 Declad is a utility for declaring files and their metadata to data management systems.
 

@@ -1,6 +1,6 @@
 # Using Declad
 
-Once Declad has been configured to monitor a dropbox, to use Declad, all you need to do is place files, along with a metadata file,  in the drobpox directory.   It will periodically scan the dropbox directory, transfer files to their configured destination, and declare them to the configured data management systems.
+Once Declad has been configured to monitor a dropbox, to use Declad, all you need to do is place files, along with matching metadata files,  in the dropbox directory.   It will periodically scan the dropbox directory, transfer files to their configured destination, and declare them to the configured data management systems.
 
 Declad also has a monitoring web interface, which if you have enabled it in your configuration, lets you check on the status of 
 the service, browse the dropbox, and view the history of transferred files, etc.

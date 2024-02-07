@@ -12,6 +12,6 @@ Although Declad will declare files to both SAM and Metacat/Rucio, it currently e
 * valid JSON format
 * in SAM's metadata file format, and 
 * currently requires at least the following fields:
-** file_size
-** checksum
-** runs
+  * file_size
+  * checksum
+  * runs

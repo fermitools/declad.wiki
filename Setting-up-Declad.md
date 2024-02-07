@@ -94,12 +94,12 @@ And a cron entry for the refresh, and probably an entry to start the service
 @reoobt /path/to/metacat_refresh.sh; /path/to/start.sh
 </pre>
 
-### configure declad_config.yaml
+## configure declad_config.yaml
 
-#### for xrootd remote drobpox
+### for xrootd remote drobpox
 
 (Lots more to say here -- line by line of config)
 
-#### for local directory dropbox
+### for local directory dropbox
 
 (Lots more to say here.)

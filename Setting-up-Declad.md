@@ -3,6 +3,7 @@
 ## Overview
 
 To run a declad instance, you will need:
+* an account to run the service under
 * the software and dependencies
 * A suitable credential (like an x509 service/host certificate) for authentication
 * a working rucio installation with sutiable client configuration file 
@@ -11,6 +12,15 @@ To run a declad instance, you will need:
 * a declad config file
 
 This document will describe each of these in more detail
+
+## An account
+
+You will probably run this service under a custom account name, and configure system 
+in a directory in the home account; have your sysadmin run a
+
+useradd some-custom-name
+
+and give you credentials for the account.
 
 ## Instaling the software
 
@@ -42,22 +52,16 @@ in your your virtualenv, ( or under $HOME/.local if you're doing pip install --u
 Similarly, the declad itself isn't currently pip-installable, you can clone it from github and put it in 
 site_packages as well.
 
-### create a "custom" directory
+## create a "custom" directory
 somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
 
-### Create a start.sh
+## Create a start.sh
 
 Now you want a start script to start your service; it needs to access your spack area or virtualenv to find
 the software, and set the environment variables to acces the rucio and metacat instances, something like:
 
 <pre>
 #!/bin/sh
-
-case "x$0" in
-x/*) here=$(dirname $0) ;;
-x*)  here=$(dirname "$PWD/$0") ;;
-esac
-cd $here
 
 # find the software
 # . /path/to/virtualenv/activate
@@ -66,7 +70,6 @@ cd $here
 # . /path/to/spack/setup-env.sh
 # spack load declad
 
-# add current to PYTHONPATH for custom
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
 export PYTHONPATH=/path/to/custom:$PYTHONPATH
 export RUCIO_HOME=/path/to/rucio_config
@@ -75,6 +78,21 @@ export PATH=/path/to/declad/clone:$PATH
 nohup declad.py -dc declad_config.yaml  < /dev/null > logs/nohup.out 2>&1 &
 echo $! > logs/declad.pid
 </pre>
+
+## cronjob to refresh metacat authentication
+
+create a script  metacat_refresh.sh
+<pre>
+export METACAT_SERVER_URL=https://metacat.server:port/instance/app
+export METACAT_SAUTH_ERVER_URL=https://metacat.auth.server:port/instance/app
+metacat auth login --cert /path/to/x509/cert  --key /path/to/x509/key service-username
+</pre>
+
+And a cron entry for the refresh, and probably an entry to start the service
+<pre>
+* * * * 0 /path/to/metacat_refresh.sh
+@reoobt /path/to/metacat_refresh.sh; /path/to/start.sh
+<pre>
 
 ### configure declad_config.yaml
 

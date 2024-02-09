@@ -98,8 +98,118 @@ And a cron entry for the refresh, and probably an entry to start the service
 
 ### for xrootd remote drobpox
 
-(Lots more to say here -- line by line of config)
+<pre>
+
+# Format of Declad config file as concluded from perusing sources.
+
+debug_enabled: true/false
+default_category:
+history_db: (history.sqlite)
+interval: (30)
+timeout: (30)
+lowercase_meta_names: (False)
+max_movers: (10)
+keep_interval: (24*3600)
+low_water_mark: 
+stagger: (0.2)
+metacat_url:
+meta_suffix: (.json)
+
+prefix:
+site_title: (Declaration Daemon)
+
+#logging
+log:
+error:
+
+rucio:
+  dataset_did_template:
+  declare_to_rucio: (True)
+  target_rses: [list]
+  drop_rse: 
+  
+samweb:
+  user:
+  url:
+  cert:
+  key:
+
+scanner:
+  type:
+  replace_location:
+  parse_re: 
+  filename_patterns:
+  filename_pattern:
+
+web_gui:
+  site_title:
+  prefix:
+  port: (8080)
+
+#graphite:
+#        host: filer-carbon.cern.ch
+#        port: 2004
+#        namespace: fts.protodune.np04-srv-024-hd5 
+#        interval: 10
+#        bin: 60
+
+</pre>
 
 ### for local directory dropbox
 
-(Lots more to say here.)
+<pre>
+
+# Format of Declad config file as concluded from perusing sources.
+
+debug_enabled: true/false
+default_category:
+history_db: (history.sqlite)
+interval: (30)
+timeout: (30)
+lowercase_meta_names: (False)
+max_movers: (10)
+keep_interval: (24*3600)
+low_water_mark: 
+stagger: (0.2)
+metacat_url:
+meta_suffix: (.json)
+
+prefix:
+site_title: (Declaration Daemon)
+
+#logging
+log:
+error:
+
+rucio:
+  dataset_did_template:
+  declare_to_rucio: (True)
+  target_rses: [list]
+  drop_rse: 
+  
+samweb:
+  user:
+  url:
+  cert:
+  key:
+
+scanner:
+  type:
+  replace_location:
+  parse_re: 
+  filename_patterns:
+  filename_pattern:
+
+web_gui:
+  site_title:
+  prefix:
+  port: (8080)
+
+#graphite:
+#        host: filer-carbon.cern.ch
+#        port: 2004
+#        namespace: fts.protodune.np04-srv-024-hd5 
+#        interval: 10
+#        bin: 60
+
+</pre>

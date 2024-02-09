@@ -5,8 +5,8 @@
 To run a declad instance, you will need:
 * an account to run the service under
 * the software and dependencies
-* A suitable credential (like an x509 service/host certificate) for authentication
-* a working rucio installation with sutiable client configuration file 
+* A suitable credential (like an x509 service/host certificate, or a refreshed Scitoken via the Managed token service) for authentication
+* a working rucio installation with suitable client configuration file 
 * a working metacat installation with suitable client configuration
 * a cron job or similar to refresh metacat tokens
 * a declad config file
@@ -15,12 +15,12 @@ This document will describe each of these in more detail
 
 ## An account
 
-You will probably run this service under a custom account name, and configure system 
-in a directory in the home account; have your sysadmin run a
+You will probably run this service under a custom account name, and configure the system  in a directory in the home account.  
 
-useradd some-custom-name
+Here at Fermilab we tend to use, for an experiment named "hypot" either the "hypotpro" or "hypotraw" account.
 
-and give you credentials for the account.
+As an account who can sudo, do:
+sudo useradd accountname
 
 ## Instaling the software
 

@@ -104,16 +104,29 @@ And a cron entry for the refresh, and probably an entry to start the service
 
 debug_enabled: true/false
 default_category:
+destination_root_path:
+destination_server:
+source_root_path:
+source_server: 
+create_dirs_command_template:
+copy_command_template:
+download_command_template:
+delete_command_template:
+quarrantine_location:
+
 history_db: (history.sqlite)
 interval: (30)
 timeout: (30)
 lowercase_meta_names: (False)
 max_movers: (10)
+metacat_dataset: (for custom/dune.py) 
 keep_interval: (24*3600)
 low_water_mark: 
 stagger: (0.2)
 metacat_url:
 meta_suffix: (.json)
+rel_path_function: 
+# rel_path_pattern: 
 
 prefix:
 site_title: (Declaration Daemon)
@@ -163,6 +176,17 @@ web_gui:
 
 debug_enabled: true/false
 default_category:
+destination_root_path:
+destination_server:
+source_root_path:
+source_server: 
+create_dirs_command_template:
+copy_command_template:
+download_command_template:
+delete_command_template:
+quarrantine_location:
+
+metacat_dataset: (for custom/dune.py)
 history_db: (history.sqlite)
 interval: (30)
 timeout: (30)
@@ -173,6 +197,8 @@ low_water_mark:
 stagger: (0.2)
 metacat_url:
 meta_suffix: (.json)
+rel_path_function: 
+# rel_path_pattern: 
 
 prefix:
 site_title: (Declaration Daemon)

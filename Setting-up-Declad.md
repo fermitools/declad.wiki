@@ -24,6 +24,13 @@ sudo useradd accountname
 
 and setup suitable login permissions (.k5login here at Fermilab, .ssh/authorized_keys as appropriate elsewhere)
 
+## A credential
+
+Currently Declad is setup to use a host/service x509 certificate for all it's authentication needs, and
+it assumes you will use some external script to refresh the metacat/data-dispatcher token from that credential.
+We hope in future to also allow SciTokens, so if you have a service that refreshes SciTokens for other services,
+(i.e. our Managed Token Service) you could use it here.
+
 ## Instaling the software
 
 At the moment, the preferred way to install declad is with Spack and the recipes in the fermi SCD_Recpies repository.

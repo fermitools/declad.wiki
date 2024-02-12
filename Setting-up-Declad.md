@@ -22,6 +22,8 @@ Here at Fermilab we tend to use, for an experiment named "hypot" either the "hyp
 As an account who can sudo, do:
 sudo useradd accountname
 
+and setup suitable login permissions (.k5login here at Fermilab, .ssh/authorized_keys as appropriate elsewhere)
+
 ## Instaling the software
 
 At the moment, the preferred way to install declad is with Spack and the recipes in the fermi SCD_Recpies repository.
@@ -58,7 +60,7 @@ somewhere you're putting such things make a "custom" directory, and copy the cus
 ## Create a start.sh
 
 Now you want a start script to start your service; it needs to access your spack area or virtualenv to find
-the software, and set the environment variables to acces the rucio and metacat instances, something like:
+the software, and set the environment variables to access the rucio and metacat instances, something like:
 
 <pre>
 #!/bin/sh
@@ -102,64 +104,65 @@ And a cron entry for the refresh, and probably an entry to start the service
 
 # Format of Declad config file as concluded from perusing sources.
 
-debug_enabled: true/false
-default_category:
-destination_root_path:
-destination_server:
-source_root_path:
-source_server: 
-create_dirs_command_template:
-copy_command_template:
-download_command_template:
-delete_command_template:
-quarrantine_location:
+debug_enabled: true              # debug messages in the log?
+default_category: "migrated"     # default metadata category for unexpeted uncategorized metadata attrs
+destination_root_path: "/a/b/c"  # path part of $dst_url for templates, below also $path in same
+destination_server: "host:port"  # host part of $dst_url for templates, below
+source_root_path: "/x/y"         # path part of $src_url for templates, below
+source_server: "host:port"       # host part of $src_url for templates, below, use localhost for local dropbox
 
-history_db: (history.sqlite)
-interval: (30)
-timeout: (30)
-lowercase_meta_names: (False)
-max_movers: (10)
-metacat_dataset: (for custom/dune.py) 
-keep_interval: (24*3600)
-low_water_mark: 
-stagger: (0.2)
-metacat_url:
-meta_suffix: (.json)
-rel_path_function: 
-# rel_path_pattern: 
+copy_command_template:  "xrdcp $src_url $dst_url"                     # copy command 
+download_command_template: "xrdcp xrootd:$server$src_path $dst_path"  # metadata file download with $server $src_path, $dst_path
+delete_command_template: "xrdfs rm $path"                             # clean files out of Dropbox, with $server and $path 
+quarrantine_location: /tmp/quarantine                                 # location for files / metadata that don't match, etc.
+ls_command_template:    "xrdfs $server ls -l $location"               # directory listings: with $server and $location 
+create_dirs_command_template:   "xrdfs $server mkdir -p $path"
 
-prefix:
-site_title: (Declaration Daemon)
+history_db: (history.sqlite)                         # file to keep history
+interval: (30)                                       # scan interval
+timeout: (30)                                        # timeout for scans
+lowercase_meta_names: (False)                        # convert metadata fields to lowercase
+max_movers: (10)                                     # max parallel copies
+metacat_dataset: (for custom/dune.py)                # dataset to put files in
+keep_interval: (24*3600)                             # how long to keep files
+low_water_mark: (5)                                  # size of work queue to trigger new scans
+stagger: (0.2)                                       # time interval in seconds between consecutive transfer task starts
+metacat_url:                                         # url to metacat service 
+meta_suffix: (.json)                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+rel_path_function:                                   # relative path function ("hash" or "template") for placing files
+# rel_path_pattern:                                  # template (using metadata fields) if you picked "template" above
+
 
 #logging
-log:
-error:
+log:                                                 # name of logfile
+error:                                               # separate error log file, defaults to log: value.
 
 rucio:
-  dataset_did_template:
-  declare_to_rucio: (True)
-  target_rses: [list]
-  drop_rse: 
+  dataset_did_template:                              # template for rucio dataset namespace:name
+  declare_to_rucio: (True)                           # whether to declare to rucio
+  target_rses: [list]                                # rse's to ask Rucio to forward dataset, above, towards
+  drop_rse:                                          # dropoff rse that has the dst_url we're copying to, above.
   
 samweb:
-  user:
-  url:
-  cert:
-  key:
+  user:                                              # Sam credentials: username
+  url:                                               # url for samweb instance
+  cert:                                              # user x509 cert for authentication
+  key:                                               # private key for above
 
 scanner:
-  type:
-  replace_location:
-  parse_re: 
-  filename_patterns:
-  filename_pattern:
+  type: local                                        # scanner type: local or xrootd
+  replace_location:                                  # replace Dropbox location with this in path for local scanner
+   parse_re:               "^(?P<type>[a-z-])\S+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+(?P<size>\d+)\s+(?P<path>\S+)$"                                      
+                                                     # regexp for "ls" / "xrdfs" ls  output                                          
+  filename_patterns:                                 # filename pattern(s) to watch for
+  filename_pattern: *.hdf5
 
 web_gui:
-  site_title:
-  prefix:
-  port: (8080)
+  prefix:                                            # website url prefix for web monitor
+  site_title: (Declaration Daemon)                   # website title for web monitor
+  port: (8080)                                       # website port for monitor
 
-#graphite:
+#graphite:                                           # for forwarding data to graphite service
 #        host: filer-carbon.cern.ch
 #        port: 2004
 #        namespace: fts.protodune.np04-srv-024-hd5 
@@ -174,64 +177,65 @@ web_gui:
 
 # Format of Declad config file as concluded from perusing sources.
 
-debug_enabled: true/false
-default_category:
-destination_root_path:
-destination_server:
-source_root_path:
-source_server: 
-create_dirs_command_template:
-copy_command_template:
-download_command_template:
-delete_command_template:
-quarrantine_location:
+debug_enabled: true              # debug messages in the log?
+default_category: "migrated"     # default metadata category for unexpeted uncategorized metadata attrs
+destination_root_path: "/a/b/c"  # path part of $dst_url for templates, below also $path in same
+destination_server: "host:port"  # host part of $dst_url for templates, below
+source_root_path: "/x/y"         # path part of $src_url for templates, below
+source_server: "host:port"       # host part of $src_url for templates, below, use localhost for local dropbox
 
-metacat_dataset: (for custom/dune.py)
-history_db: (history.sqlite)
-interval: (30)
-timeout: (30)
-lowercase_meta_names: (False)
-max_movers: (10)
-keep_interval: (24*3600)
-low_water_mark: 
-stagger: (0.2)
-metacat_url:
-meta_suffix: (.json)
-rel_path_function: 
-# rel_path_pattern: 
+create_dirs_command_template: ":" # command template using $server and  $path, use ":" if destination auto-creates directories
+copy_command_template:  "xrdcp $src_url $dst_url"       # copy command 
+download_command_template: "cp $src_path $dst_path"     # metadata file download command, with $server $src_path, $dst_path
+delete_command_template: "rm $path"                     # clean files out of Dropbox, with $server and $path 
+ls_command_template: "ls -ln $location"                 # with $server and $location 
+quarrantine_location: /tmp/quarantine                   # location for files / metadata that don't match, etc.
 
-prefix:
-site_title: (Declaration Daemon)
+history_db: (history.sqlite)                         # file to keep history
+interval: (30)                                       # scan interval
+timeout: (30)                                        # timeout for scans
+lowercase_meta_names: (False)                        # convert metadata fields to lowercase
+max_movers: (10)                                     # max parallel copies
+metacat_dataset: (for custom/dune.py)                # dataset to put files in
+keep_interval: (24*3600)                             # how long to keep files
+low_water_mark: (5)                                  # size of work queue to trigger new scans
+stagger: (0.2)                                       # time interval in seconds between consecutive transfer task starts
+metacat_url:                                         # url to metacat service 
+meta_suffix: (.json)                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+rel_path_function:                                   # relative path function ("hash" or "template") for placing files
+# rel_path_pattern:                                  # template (using metadata fields) if you picked "template" above
+
 
 #logging
-log:
-error:
+log:                                                 # name of logfile
+error:                                               # separate error log file, defaults to log: value.
 
 rucio:
-  dataset_did_template:
-  declare_to_rucio: (True)
-  target_rses: [list]
-  drop_rse: 
+  dataset_did_template:                              # template for rucio dataset namespace:name
+  declare_to_rucio: (True)                           # whether to declare to rucio
+  target_rses: [list]                                # rse's to ask Rucio to forward dataset, above, towards
+  drop_rse:                                          # dropoff rse that has the dst_url we're copying to, above.
   
 samweb:
-  user:
-  url:
-  cert:
-  key:
+  user:                                              # Sam credentials: username
+  url:                                               # url for samweb instance
+  cert:                                              # user x509 cert for authentication
+  key:                                               # private key for above
 
 scanner:
-  type:
-  replace_location:
-  parse_re: 
-  filename_patterns:
+  type: local                                        # scanner type: local or xrootd
+  replace_location:                                  # replace Dropbox location with this in path for local scanner
+  parse_re:              "^(?P<type>[a-z-])\\S+\\s+\\d+\\s+\\d+\\s+\\d+\\s+(?P<size>\\d+)\\s+\\S.{11}\\s(?P<path>\\S+)$"                                          
+                                                     # regexp for "ls" / "xrdfs" ls  output                                          
+  filename_patterns:                                 # filename pattern(s) to watch for
   filename_pattern:
 
 web_gui:
-  site_title:
-  prefix:
-  port: (8080)
+  prefix:                                            # website url prefix for web monitor
+  site_title: (Declaration Daemon)                   # website title for web monitor
+  port: (8080)                                       # website port for monitor
 
-#graphite:
+#graphite:                                           # for forwarding data to graphite service
 #        host: filer-carbon.cern.ch
 #        port: 2004
 #        namespace: fts.protodune.np04-srv-024-hd5 

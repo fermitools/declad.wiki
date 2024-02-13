@@ -38,10 +38,12 @@ However, the dependencies are all Python, and so one could install them all in a
 
 ### Installing with Spack
 
+<pre>
 wget bootstrap
 ./bootstrap /someplace/packages
 . someplace/packages/setup-env.sh
 . spack install declad
+</pre>
 
 ### Installing with a virtualenv/or with pip install --user
 

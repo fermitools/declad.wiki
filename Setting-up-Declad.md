@@ -39,7 +39,7 @@ However, the dependencies are all Python, and so one could install them all in a
 ### Installing with Spack
 
 <pre>
-wget bootstrap
+wget https://github.com/FNALssi/fermi-spack-tools/raw/v2_21_0/bin/bootstrap
 ./bootstrap /someplace/packages
 . someplace/packages/setup-env.sh
 . spack install declad
@@ -65,6 +65,9 @@ site_packages as well.
 
 ## create a "custom" directory
 somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
+spack package, like:
+
+  cp $(spack location -i declad)/custom/dune.py /wherever/custom/dune.py
 
 ## Create a start.sh
 

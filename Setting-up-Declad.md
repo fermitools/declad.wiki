@@ -145,17 +145,20 @@ quarrantine_location: /tmp/quarantine                                 # location
 ls_command_template:    "xrdfs $server ls -l $location"               # directory listings: with $server and $location 
 create_dirs_command_template:   "xrdfs $server mkdir -p $path"
 
-history_db: (history.sqlite)                         # file to keep history
-interval: (30)                                       # scan interval
-timeout: (30)                                        # timeout for scans
-lowercase_meta_names: (False)                        # convert metadata fields to lowercase
-max_movers: (10)                                     # max parallel copies
+# uncomment these and change if you don't want these default values
+#history_db: history.sqlite                         # file to keep history
+#interval: 30                                       # scan interval
+#timeout: 30                                        # timeout for scans
+#lowercase_meta_names: False                        # convert metadata fields to lowercase
+#max_movers: 10                                     # max parallel copies
+#keep_interval: 24*3600                             # how long to keep files
+#low_water_mark: 5                                  # size of work queue to trigger new scans
+#stagger: 0.2                                       # time interval in seconds between consecutive transfer task starts
+meta_suffix: .json                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+
 metacat_dataset: (for custom/dune.py)                # dataset to put files in
-keep_interval: (24*3600)                             # how long to keep files
-low_water_mark: (5)                                  # size of work queue to trigger new scans
-stagger: (0.2)                                       # time interval in seconds between consecutive transfer task starts
 metacat_url:                                         # url to metacat service 
-meta_suffix: (.json)                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+
 rel_path_function:                                   # relative path function ("hash" or "template") for placing files
 # rel_path_pattern:                                  # template (using metadata fields) if you picked "template" above
 
@@ -209,7 +212,7 @@ default_category: "migrated"     # default metadata category for unexpeted uncat
 destination_root_path: "/a/b/c"  # path part of $dst_url for templates, below also $path in same
 destination_server: "host:port"  # host part of $dst_url for templates, below
 source_root_path: "/x/y"         # path part of $src_url for templates, below
-source_server: "host:port"       # host part of $src_url for templates, below, use localhost for local dropbox
+source_server: "localhost"       # host part of $src_url for templates, below, use localhost for local dropbox
 
 create_dirs_command_template: ":" # command template using $server and  $path, use ":" if destination auto-creates directories
 copy_command_template:  "xrdcp $src_url $dst_url"       # copy command 
@@ -218,17 +221,20 @@ delete_command_template: "rm $path"                     # clean files out of Dro
 ls_command_template: "ls -ln $location"                 # with $server and $location 
 quarrantine_location: /tmp/quarantine                   # location for files / metadata that don't match, etc.
 
-history_db: (history.sqlite)                         # file to keep history
-interval: (30)                                       # scan interval
-timeout: (30)                                        # timeout for scans
-lowercase_meta_names: (False)                        # convert metadata fields to lowercase
-max_movers: (10)                                     # max parallel copies
-metacat_dataset: (for custom/dune.py)                # dataset to put files in
-keep_interval: (24*3600)                             # how long to keep files
-low_water_mark: (5)                                  # size of work queue to trigger new scans
-stagger: (0.2)                                       # time interval in seconds between consecutive transfer task starts
+# uncomment these and change if you don't want these default values
+#history_db: history.sqlite                         # file to keep history
+#interval: 30                                       # scan interval
+#timeout: 30                                        # timeout for scans
+#lowercase_meta_names: False                        # convert metadata fields to lowercase
+#max_movers: 10                                     # max parallel copies
+#keep_interval: 24*3600                             # how long to keep files
+#low_water_mark: 5                                  # size of work queue to trigger new scans
+#stagger: 0.2                                       # time interval in seconds between consecutive transfer task starts
+meta_suffix: .json                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+
+metacat_dataset:                                     # dataset to put files in
 metacat_url:                                         # url to metacat service 
-meta_suffix: (.json)                                 # suffix for metadata file (I.e. metadata for Fred.xx is in Fred.xx.json) 
+
 rel_path_function:                                   # relative path function ("hash" or "template") for placing files
 # rel_path_pattern:                                  # template (using metadata fields) if you picked "template" above
 
@@ -270,6 +276,9 @@ web_gui:
 #        bin: 60
 
 </pre>
+
+## Alternate installation
+
 ### Installing with a virtualenv/or with pip install --user
 
 if using virtualenv, first do a python -m venv /someplace/venvs/ and activate the environment.

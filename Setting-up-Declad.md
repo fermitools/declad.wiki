@@ -76,6 +76,9 @@ client_key  = /home/mu2eraw/certs/declad-key.pem
 request_retries = 3
 
 </pre>
+
+This of course needs to be editited for your experiment's rucio service and home directory.
+
 ## Create a start.sh
 
 Now you want a start script to start your service; it needs to access your spack area or virtualenv to find

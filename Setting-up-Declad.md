@@ -72,6 +72,25 @@ spack package, like:
   ln -s $HOME/custom/dune.py $HOME/custom/__init__.py
 </pre>
 
+## create a rucio config
+<pre>
+mkdir -p $HOME/rucio_config/etc
+vi $HOME/rucio_config/etc/rucio.cfg
+</pre>
+<pre>
+[client]
+rucio_host = https://mu2e-rucio.fnal.gov
+auth_host = https://mu2e-rucio.fnal.gov
+
+ca_cert = /etc/grid-security/certificates
+account = datadispatcher
+auth_type = x509
+client_cert = /home/mu2eraw/certs/declad-cert.pem  
+client_key  = /home/mu2eraw/certs/declad-key.pem
+
+request_retries = 3
+
+</pre>
 ## Create a start.sh
 
 Now you want a start script to start your service; it needs to access your spack area or virtualenv to find
@@ -96,25 +115,6 @@ nohup declad.py -dc declad_config.yaml  < /dev/null > logs/nohup.out 2>&1 &
 echo $! > logs/declad.pid
 </pre>
 
-## create a rucio config
-<pre>
-mkdir -p $HOME/rucio_config/etc
-vi $HOME/rucio_config/etc/rucio.cfg
-</pre>
-<pre>
-[client]
-rucio_host = https://hypot-rucio.fnal.gov
-auth_host = https://hypot-rucio.fnal.gov
-
-ca_cert = /etc/grid-security/certificates
-account = datadispatcher
-auth_type = x509
-client_cert = /home/mu2eraw/certs/declad-cert.pem  
-client_key  = /home/mu2eraw/certs/declad-key.pem
-
-request_retries = 3
-
-</pre>
 ## cronjob to refresh metacat authentication
 
 create a script  metacat_refresh.sh

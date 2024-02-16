@@ -284,7 +284,9 @@ web_gui:
 
 ### Installing with a virtualenv/or with pip install --user
 
-if using virtualenv, first do a python -m venv /someplace/venvs/ and activate the environment.
+if using virtualenv, first do a <pre>python -m venv $HOME/venvs/declad</pre>  and activate the environment.
+<pre>. $HOME/venvs/declad/bin/activate</pre>
+
 if not using virutalenv, do `pip install --user` instead of just `pip install`, below.
 
 Then pip install the dependencies:

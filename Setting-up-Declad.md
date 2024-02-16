@@ -91,8 +91,8 @@ the software, and set the environment variables to access the rucio and metacat 
 # . /path/to/virtualenv/activate
 #
 # or
-# . /path/to/spack/setup-env.sh
-# spack load declad
+. $HOME/packages/setup-env.sh
+spack load declad
 
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
 export PYTHONPATH=$HOME/custom:$PYTHONPATH

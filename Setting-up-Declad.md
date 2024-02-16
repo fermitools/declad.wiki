@@ -128,8 +128,12 @@ metacat auth login --cert /path/to/x509/cert  --key /path/to/x509/key service-us
 
 And a cron entry for the refresh, and probably an entry to start the service
 <pre>
+crontab -e 
+</pre>
+
+<pre>
 * * * * 0 /path/to/metacat_refresh.sh
-@reoobt /path/to/metacat_refresh.sh; /path/to/start.sh
+@reboot /path/to/metacat_refresh.sh; /path/to/start.sh
 </pre>
 
 ## configure declad_config.yaml

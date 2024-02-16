@@ -88,7 +88,7 @@ the software, and set the environment variables to access the rucio and metacat 
 # spack load declad
 
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
-export PYTHONPATH=/path/to/custom:$PYTHONPATH
+export PYTHONPATH=$HOME/custom:$PYTHONPATH
 export RUCIO_HOME=/path/to/rucio_config
 export PATH=/path/to/declad/clone:$PATH
 

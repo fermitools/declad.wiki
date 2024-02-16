@@ -108,7 +108,7 @@ the software, and set the environment variables to access the rucio and metacat 
 
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
 export PYTHONPATH=$HOME/custom:$PYTHONPATH
-export RUCIO_HOME=/path/to/rucio_config
+export RUCIO_HOME=$HOME/rucio_config
 export PATH=$(spack location -i declad)/declad:$PATH
 
 nohup declad.py -dc declad_config.yaml  < /dev/null > logs/nohup.out 2>&1 &

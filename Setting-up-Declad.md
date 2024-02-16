@@ -40,8 +40,8 @@ However, the dependencies are all Python, and so one could install them all in a
 
 <pre>
 wget https://github.com/FNALssi/fermi-spack-tools/raw/v2_21_0/bin/bootstrap
-./bootstrap /someplace/packages
-. someplace/packages/setup-env.sh
+sh bootstrap $HOME/packages
+. $HOME/packages/setup-env.sh
 . spack install declad
 </pre>
 

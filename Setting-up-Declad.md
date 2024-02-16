@@ -122,6 +122,8 @@ crontab -e
 </pre>
 
 ## configure declad_config.yaml
+We will use vi (or your favorite editor) to create a declad_config.yaml in the $HOME directory.
+Exapmple contents below:
 
 ### for xrootd remote drobpox
 

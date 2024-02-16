@@ -115,12 +115,14 @@ nohup declad.py -dc declad_config.yaml  < /dev/null > logs/nohup.out 2>&1 &
 echo $! > logs/declad.pid
 </pre>
 
+Oh, and also <pre>mkdir logs</pre> so we have a place for all this output.
+
 ## cronjob to refresh metacat authentication
 
 create a script  metacat_refresh.sh
 <pre>
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
-export METACAT_SAUTH_ERVER_URL=https://metacat.auth.server:port/instance/app
+export METACAT_AUTH_ERVER_URL=https://metacat.auth.server:port/instance/app
 metacat auth login --cert /path/to/x509/cert  --key /path/to/x509/key service-username
 </pre>
 

@@ -46,23 +46,8 @@ spack buildcache list -al declad
 spack install --cache-only declad/hash-from-above
 </pre>
 
-### Installing with a virtualenv/or with pip install --user
+For other installation options, see the bottom of this article.
 
-if using virtualenv, first do a python -m venv /someplace/venvs/ and activate the environment.
-if not using virutalenv, do `pip install --user` instead of just `pip install`, below.
-
-Then pip install the dependencies:
-* webpie
-* metacat
-* rucio-clients
-* py-jinja2
-
-And if you need SAM support, you will need to put up sam-web-client as well, which is not currently directly pip-installable. 
-you can git clone https://cdcvs.fnal.gov/projects/sam-web-client, and symlink the samweb_client subdirectory under site-packages
-in your your virtualenv, ( or under $HOME/.local if you're doing pip install --user) 
-
-Similarly, the declad itself isn't currently pip-installable, you can clone it from github and put it in 
-site_packages as well.
 
 ## create a "custom" directory
 somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
@@ -283,3 +268,20 @@ web_gui:
 #        bin: 60
 
 </pre>
+### Installing with a virtualenv/or with pip install --user
+
+if using virtualenv, first do a python -m venv /someplace/venvs/ and activate the environment.
+if not using virutalenv, do `pip install --user` instead of just `pip install`, below.
+
+Then pip install the dependencies:
+* webpie
+* metacat
+* rucio-clients
+* py-jinja2
+
+And if you need SAM support, you will need to put up sam-web-client as well, which is not currently directly pip-installable. 
+you can git clone https://cdcvs.fnal.gov/projects/sam-web-client, and symlink the samweb_client subdirectory under site-packages
+in your your virtualenv, ( or under $HOME/.local if you're doing pip install --user) 
+
+Similarly, the declad itself isn't currently pip-installable, you can clone it from github and put it in 
+site_packages as well.

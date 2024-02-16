@@ -67,9 +67,10 @@ site_packages as well.
 ## create a "custom" directory
 somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
 spack package, like:
-
+<pre>
   cp $(spack location -i declad)/custom/dune.py $HOME/custom/dune.py
   ln -s $HOME/custom/dune.py $HOME/custom/__init__.py
+</pre>
 
 ## Create a start.sh
 

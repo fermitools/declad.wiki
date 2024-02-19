@@ -117,11 +117,23 @@ crontab -e
 </pre>
 
 <pre>
-* * * * 0 /path/to/metacat_refresh.sh
-@reboot /path/to/metacat_refresh.sh; /path/to/start.sh
+* * * * 0 /path/to/metacat_refresh.sh > logs/refresh.out 2>&1
+@reboot /path/to/metacat_refresh.sh > logs/refresh.out 2>&1 ; /path/to/start.sh > logs/start.out 2>& 1
 </pre>
 
+## Test authentication setup
+
+Now test the authentication setup: 
+* run the refresh script
+* use the METACAT_SERVER_URL and RUCIO_HOME values in your start script to test:
+<pre> 
+METACAT_SERVER_URL=value_from_start.sh  metacat auth whoami
+RUCIO_HOME=value_from_start.sh rucio whoami
+</pre>
+Both should give your experiment production account name back.
+
 ## configure declad_config.yaml
+
 We will use vi (or your favorite editor) to create a declad_config.yaml in the $HOME directory.
 Exapmple contents below:
 

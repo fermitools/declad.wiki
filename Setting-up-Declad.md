@@ -64,17 +64,14 @@ vi $HOME/rucio_config/etc/rucio.cfg
 </pre>
 <pre>
 [client]
-rucio_host = https://mu2e-rucio.fnal.gov
-auth_host = https://mu2e-rucio.fnal.gov
+rucio_host = https://xyz-rucio.fnal.gov
+auth_host = https://xyz-rucio.fnal.gov
 
 ca_cert = /etc/grid-security/certificates
-account = datadispatcher
+account = xyzpro
 auth_type = x509
-client_cert = /home/mu2eraw/certs/declad-cert.pem  
-client_key  = /home/mu2eraw/certs/declad-key.pem
-
-request_retries = 3
-
+client_cert = /home/xyzraw/certs/declad-cert.pem  
+client_key  = /home/xyzraw/certs/declad-key.pem
 </pre>
 
 This of course needs to be editited for your experiment's rucio service and home directory.
@@ -109,9 +106,9 @@ Oh, and also <pre>mkdir logs</pre> so we have a place for all this output.
 
 create a script  metacat_refresh.sh
 <pre>
-export METACAT_SERVER_URL=https://metacat.server:port/instance/app
-export METACAT_AUTH_ERVER_URL=https://metacat.auth.server:port/instance/app
-metacat auth login --cert /path/to/x509/cert  --key /path/to/x509/key service-username
+export METACAT_SERVER_URL=https://metacat.host:port/xyz_meta_prod/app
+export METACAT_AUTH_SERVER_URL=https://metacat.host:authport/auth/xyz
+metacat auth login -m x509 -c $HOME/certs/xyz-declad-cert.pem -k $HOME/certs/declad-key.pem xyzpro
 </pre>
 
 And a cron entry for the refresh, and probably an entry to start the service

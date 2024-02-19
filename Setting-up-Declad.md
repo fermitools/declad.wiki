@@ -127,6 +127,8 @@ Now test the authentication setup:
 * run the refresh script
 * use the METACAT_SERVER_URL and RUCIO_HOME values in your start script to test:
 <pre> 
+. $HOME/packages/setup-env.sh
+spack load declad
 METACAT_SERVER_URL=value_from_start.sh  metacat auth whoami
 RUCIO_HOME=value_from_start.sh rucio whoami
 </pre>

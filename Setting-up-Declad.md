@@ -156,7 +156,7 @@ copy_command_template:  "xrdcp $src_url $dst_url"                     # copy com
 download_command_template: "xrdcp xrootd:$server$src_path $dst_path"  # metadata file download with $server $src_path, $dst_path
 delete_command_template: "xrdfs rm $path"                             # clean files out of Dropbox, with $server and $path 
 quarrantine_location: /tmp/quarantine                                 # location for files / metadata that don't match, etc.
-ls_command_template:    "xrdfs $server ls -l $location"               # directory listings: with $server and $location 
+
 create_dirs_command_template:   "xrdfs $server mkdir -p $path"
 
 # uncomment these and change if you don't want these default values
@@ -196,7 +196,8 @@ samweb:
 scanner:
   type: local                                        # scanner type: local or xrootd
   replace_location:                                  # replace Dropbox location with this in path for local scanner
-   parse_re:               "^(?P<type>[a-z-])\S+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+(?P<size>\d+)\s+(?P<path>\S+)$"                                      
+  ls_command_template:    "xrdfs $server ls -l $location"               # directory listings: with $server and $location  
+  parse_re:               "^(?P<type>[a-z-])\S+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\s+(?P<size>\d+)\s+(?P<path>\S+)$"                                      
                                                      # regexp for "ls" / "xrdfs" ls  output                                          
   filename_patterns:                                 # filename pattern(s) to watch for
   filename_pattern: *.hdf5
@@ -232,7 +233,7 @@ create_dirs_command_template: ":" # command template using $server and  $path, u
 copy_command_template:  "xrdcp $src_url $dst_url"       # copy command 
 download_command_template: "cp $src_path $dst_path"     # metadata file download command, with $server $src_path, $dst_path
 delete_command_template: "rm $path"                     # clean files out of Dropbox, with $server and $path 
-ls_command_template: "ls -ln $location"                 # with $server and $location 
+
 quarrantine_location: /tmp/quarantine                   # location for files / metadata that don't match, etc.
 
 # uncomment these and change if you don't want these default values
@@ -272,6 +273,7 @@ samweb:
 scanner:
   type: local                                        # scanner type: local or xrootd
   replace_location:                                  # replace Dropbox location with this in path for local scanner
+  ls_command_template: "ls -ln $location"                 # with $server and $location 
   parse_re:              "^(?P<type>[a-z-])\\S+\\s+\\d+\\s+\\d+\\s+\\d+\\s+(?P<size>\\d+)\\s+\\S.{11}\\s(?P<path>\\S+)$"                                          
                                                      # regexp for "ls" / "xrdfs" ls  output                                          
   filename_patterns:                                 # filename pattern(s) to watch for

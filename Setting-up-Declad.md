@@ -122,7 +122,7 @@ For symmetry, you may also want a "stop.sh", like:
 
 if [ -r logs/declad.pid ]
 then
-    kill $(<logs/declad.pid)
+    kill $(&lt;logs/declad.pid)
     rm logs/declad.pid
 fi
 </pre>

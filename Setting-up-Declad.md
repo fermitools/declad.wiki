@@ -116,6 +116,7 @@ Oh, and also <pre>mkdir $HOME/logs</pre> so we have a place for all this output,
 possibly symlink it to some scratch partition where you have more  room for logs.
 
 For symmetry, you may also want a "stop.sh", like:
+
 <pre>
 #!/bin/sh
 

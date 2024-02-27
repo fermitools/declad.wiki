@@ -358,9 +358,5 @@ Then pip install the dependencies:
 * rucio-clients
 * py-jinja2
 
-And if you need SAM support, you will need to put up sam-web-client as well, which is not currently directly pip-installable. 
-you can git clone https://cdcvs.fnal.gov/projects/sam-web-client, and symlink the samweb_client subdirectory under site-packages
-in your your virtualenv, ( or under $HOME/.local if you're doing pip install --user) 
-
-Similarly, the declad itself isn't currently pip-installable, you can clone it from github and put it in 
-site_packages as well.
+Declad itself isn't currently pip-installable, you can clone it from https://github.com/fermitools/declad.git  and symlink the "declad" 
+subdirectory in your virtualenv or pip local "site_packages" directory.

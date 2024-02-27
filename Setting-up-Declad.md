@@ -5,7 +5,7 @@
 To run a declad instance, you will need:
 * an account to run the service under
 * the software and dependencies
-* A suitable credential (like an x509 service/host certificate, or a refreshed Scitoken via the Managed token service) for authentication
+* A suitable credential (like an x509 service/host certificate, and/or a refreshed Scitoken via the Managed token service) for authentication
 * a working rucio installation with suitable client configuration file 
 * a working metacat installation with suitable client configuration
 * a cron job or similar to refresh metacat tokens
@@ -20,18 +20,24 @@ You will probably run this service under a custom account name, and configure th
 Here at Fermilab we tend to use, for an experiment named "hypot" either the "hypotpro" or "hypotraw" account.
 
 As an account who can sudo, do:
-sudo useradd accountname
+sudo useradd -u userid accountname
 
 and setup suitable login permissions (.k5login here at Fermilab, .ssh/authorized_keys as appropriate elsewhere)
+ 
+[You can find the userid onsite at Fermilab by using wget or curl to 
+fetch http://www-giduid.fnal.gov/cd/FUE/uidgid/uid.lis and looking for it (upper case), or
+by looking on any of the central gpvm cluster machines for that experiment.]
 
 ## A credential
 
 Currently Declad is setup to use a host/service x509 certificate for all it's authentication needs, and
 it assumes you will use some external script to refresh the metacat/data-dispatcher token from that credential.
 We hope in future to also allow SciTokens, so if you have a service that refreshes SciTokens for other services,
-(i.e. our Managed Token Service) you could use it here.
+(i.e. our Managed Token Service) you could use it here, and it's easiest to use SciTokens
+for authentication for the file transfers as you do not need extra configuration on the
+fileservers to allow that credential in. 
 
-## Instaling the software
+## Installing the software
 
 At the moment, the preferred way to install declad is with Spack and the recipes in the fermi SCD_Recpies repository.
 However, the dependencies are all Python, and so one could install them all in a virtualenv, or with pip install --user.
@@ -89,26 +95,44 @@ the software, and set the environment variables to access the rucio and metacat 
 #
 # or
 . $HOME/packages/setup-env.sh
-spack load declad
+dver=2.0.4
+spack load declad@$dver
 
+# config for MetaCat and Rucio
 export METACAT_SERVER_URL=https://metacat.server:port/instance/app
-export PYTHONPATH=$HOME/custom:$PYTHONPATH
 export RUCIO_HOME=$HOME/rucio_config
-export PATH=$(spack location -i declad)/declad:$PATH
+
+# find our $HOME/bin  executables and $HOME/custom python files first
+export PYTHONPATH=$HOME:$PYTHONPATH
+export PATH=$HOME/bin:$PATH
 
 nohup declad.py -dc declad_config.yaml  < /dev/null > logs/nohup.out 2>&1 &
 echo $! > logs/declad.pid
 </pre>
 
-Oh, and also <pre>mkdir logs</pre> so we have a place for all this output.
+Of course, for "dver" above, use the version number for declad that you installed earlier.
+
+Oh, and also <pre>mkdir $HOME/logs</pre> so we have a place for all this output, and/or
+possibly symlink it to some scratch partition where you have more  room for logs.
 
 ## cronjob to refresh metacat authentication
 
 create a script  metacat_refresh.sh
 <pre>
+
+# if you're using a proxy from that cert to authenticate file transfers refresh it:
+grid-proxy-init -cert $HOME/certs/xyz-declad-cert.pem -key $HOME/certs/xyz-declad-key.pem
+
+# if you're using a managed token to authenticate file transfers, refresh that
+export HTGETTOKENOPTS="--credkey=hypotpro/managedtokens/fifeutilgpvm01.fnal.gov"
+htgettoken -i mu2e -r production -a htvaultprod.fnal.gov
+
+# now refresh your metacat login token, either using your cert, or your managed token.
+
 export METACAT_SERVER_URL=https://metacat.host:port/xyz_meta_prod/app
 export METACAT_AUTH_SERVER_URL=https://metacat.host:authport/auth/xyz
 metacat auth login -m x509 -c $HOME/certs/xyz-declad-cert.pem -k $HOME/certs/declad-key.pem xyzpro
+
 </pre>
 
 And a cron entry for the refresh, and probably an entry to start the service
@@ -117,9 +141,30 @@ crontab -e
 </pre>
 
 <pre>
-* * * * 0 /path/to/metacat_refresh.sh > logs/refresh.out 2>&1
+0 * * * * /path/to/metacat_refresh.sh > logs/refresh.out 2>&1
 @reboot /path/to/metacat_refresh.sh > logs/refresh.out 2>&1 ; /path/to/start.sh > logs/start.out 2>& 1
 </pre>
+
+And finally, if you're using token authentication older versions of xrdcp for file 
+transfers, you'll need some wrappers in $HOME/bin to get BEARER_TOKEN set to the current
+token, which look like:
+
+bin/xrdcp:
+<pre>
+#!/bin/sh
+
+# run xrdcp, but with token authentication...
+
+uid=$(id -u)
+export BEARER_TOKEN=$(<${BEARER_TOKEN_FILE:-/var/run/user/$uid/bt_u$uid}) 
+
+/usr/bin/xrdcp "$@"
+
+</pre>
+
+and similarly for xrdfs.  These combined with having $HOME/bin in your PATH in the
+start script, will have declad use these wrappers to set BEARER_TOKEN to the latest token
+contents each time it gets run. 
 
 ## Test authentication setup
 
@@ -128,15 +173,20 @@ Now test the authentication setup:
 * use the METACAT_SERVER_URL and RUCIO_HOME values in your start script to test:
 <pre> 
 . $HOME/packages/setup-env.sh
-spack load declad
+spack load declad@2.0.4
 METACAT_SERVER_URL=value_from_start.sh  metacat auth whoami
 RUCIO_HOME=value_from_start.sh rucio whoami
 </pre>
+(Use the version of declad you installed in the "spack load")
 Both should give your experiment production account name back.
 
 ## configure declad_config.yaml
 
 We will use vi (or your favorite editor) to create a declad_config.yaml in the $HOME directory.
+
+Note that templates like "rel_path_pattern" in the config take metadata field names from
+the converted MetaCat metadata, not the SAM metadata field names.
+ 
 Exapmple contents below:
 
 ### for xrootd remote drobpox

@@ -115,6 +115,19 @@ Of course, for "dver" above, use the version number for declad that you installe
 Oh, and also <pre>mkdir $HOME/logs</pre> so we have a place for all this output, and/or
 possibly symlink it to some scratch partition where you have more  room for logs.
 
+For symmetry, you may also want a "stop.sh", like:
+<pre>
+#!/bin/sh
+
+if [ -r logs/declad.pid ]
+then
+    kill $(<logs/declad.pid)
+    rm logs/declad.pid
+fi
+</pre>
+
+But it isn't strictly neccesary. 
+
 ## cronjob to refresh metacat authentication
 
 create a script  metacat_refresh.sh

@@ -5,7 +5,7 @@
 To run a declad instance, you will need:
 * an account to run the service under
 * the software and dependencies
-* A suitable credential (like an x509 service/host certificate, and/or a refreshed Scitoken via the [https://fifewiki.fnal.gov/wiki/Managed_Tokens_Service Managed token service]) for authentication
+* A suitable credential (like an x509 service/host certificate, and/or a refreshed Scitoken via the [Managed Token Service](https://fifewiki.fnal.gov/wiki/Managed_Tokens_Service)) for authentication
 * a working rucio installation with suitable client configuration file 
 * a working metacat installation with suitable client configuration
 * a cron job or similar to refresh metacat tokens

@@ -49,8 +49,12 @@ wget https://github.com/FNALssi/fermi-spack-tools/raw/v2_21_0/bin/bootstrap
 sh bootstrap $HOME/packages
 . $HOME/packages/setup-env.sh
 spack buildcache list -al declad
-spack install --cache-only declad/hash-from-above
+spack install --cache-only declad/<i>hash-from-above</i>
 </pre>
+
+If there is an error with the gcc compiler version, edit the `$SPACK_ROOT/etc/spack/compilers.yaml` file, duplicate the gcc-11.4.1 section, and change one of the sections to version 11.3.1.
+
+If there is an error with the gpg key, do `spack buildcache keys --install --trust --force`.
 
 For other installation options, see the bottom of this article.
 
@@ -59,6 +63,7 @@ For other installation options, see the bottom of this article.
 somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
 spack package, like:
 <pre>
+  mkdir custom
   cp $(spack location -i declad)/custom/dune.py $HOME/custom/dune.py
   ln -s $HOME/custom/dune.py $HOME/custom/__init__.py
 </pre>

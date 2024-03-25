@@ -30,7 +30,7 @@ by looking on any of the central gpvm cluster machines for that experiment.]
 
 ## A credential
 
-Currently Declad is setup to use a host/service x509 certificate for all it's authentication needs, and
+Currently Declad is setup to use a host/service x509 certificate for all its authentication needs, and
 it assumes you will use some external script to refresh the metacat/data-dispatcher token from that credential.
 We hope in future to also allow SciTokens, so if you have a service that refreshes SciTokens for other services,
 (i.e. our Managed Token Service) you could use it here, and it's easiest to use SciTokens
@@ -75,17 +75,17 @@ vi $HOME/rucio_config/etc/rucio.cfg
 </pre>
 <pre>
 [client]
-rucio_host = https://xyz-rucio.fnal.gov
-auth_host = https://xyz-rucio.fnal.gov
+rucio_host = https://<i>xyz</i>-rucio.fnal.gov
+auth_host = https://<i>xyz</i>-rucio.fnal.gov
 
 ca_cert = /etc/grid-security/certificates
-account = xyzpro
+account = <i>xyz</i>pro
 auth_type = x509
-client_cert = /home/xyzraw/certs/declad-cert.pem  
-client_key  = /home/xyzraw/certs/declad-key.pem
+client_cert = /home/<i>xyz</i>pro/certs/<i>xyz</i>-declad-cert.pem 
+client_key  = /home/<i>xyz</i>pro/certs/<i>xyz</i>-declad-key.pem
 </pre>
 
-This of course needs to be editited for your experiment's rucio service and home directory.
+This of course needs to be edited for your experiment's rucio service and home directory.
 
 ## Create a start.sh
 
@@ -100,14 +100,14 @@ the software, and set the environment variables to access the rucio and metacat 
 #
 # or
 . $HOME/packages/setup-env.sh
-dver=2.0.4
+dver=<i>2.0.4</i>
 spack load declad@$dver
 
 # config for MetaCat and Rucio
-export METACAT_SERVER_URL=https://metacat.server:port/instance/app
+export METACAT_SERVER_URL=<i>https://metacat.server:port/instance/app</i>
 export RUCIO_HOME=$HOME/rucio_config
 
-# find our $HOME/bin  executables and $HOME/custom python files first
+# find our $HOME/bin executables and $HOME/custom python files first
 export PYTHONPATH=$HOME:$PYTHONPATH
 export PATH=$HOME/bin:$PATH
 
@@ -118,7 +118,7 @@ echo $! > logs/declad.pid
 Of course, for "dver" above, use the version number for declad that you installed earlier.
 
 Oh, and also <pre>mkdir $HOME/logs</pre> so we have a place for all this output, and/or
-possibly symlink it to some scratch partition where you have more  room for logs.
+possibly symlink it to some scratch partition where you have more room for logs.
 
 For symmetry, you may also want a "stop.sh", like:
 
@@ -132,7 +132,7 @@ then
 fi
 </pre>
 
-But it isn't strictly neccesary. 
+But it isn't strictly necessary. 
 
 ## cronjob to refresh metacat authentication
 
@@ -140,17 +140,17 @@ create a script  metacat_refresh.sh
 <pre>
 
 # if you're using a proxy from that cert to authenticate file transfers refresh it:
-grid-proxy-init -cert $HOME/certs/xyz-declad-cert.pem -key $HOME/certs/xyz-declad-key.pem
+grid-proxy-init -cert $HOME/certs/<i>xyz</i>-declad-cert.pem -key $HOME/certs/<i>xyz</i>-declad-key.pem
 
 # if you're using a managed token to authenticate file transfers, refresh that
-export HTGETTOKENOPTS="--credkey=hypotpro/managedtokens/fifeutilgpvm01.fnal.gov"
-htgettoken -i mu2e -r production -a htvaultprod.fnal.gov
+export HTGETTOKENOPTS="--credkey=<i>xyz</i>pro/managedtokens/fifeutilgpvm01.fnal.gov"
+htgettoken -i <i>xyz</i> -r production -a htvaultprod.fnal.gov
 
 # now refresh your metacat login token, either using your cert, or your managed token.
 
-export METACAT_SERVER_URL=https://metacat.host:port/xyz_meta_prod/app
-export METACAT_AUTH_SERVER_URL=https://metacat.host:authport/auth/xyz
-metacat auth login -m x509 -c $HOME/certs/xyz-declad-cert.pem -k $HOME/certs/declad-key.pem xyzpro
+export METACAT_SERVER_URL=<i>https://metacat.host:port/xyz_meta_prod/app</i>
+export METACAT_AUTH_SERVER_URL=<i>https://metacat.host:authport/auth/xyz</i>
+metacat auth login -m x509 -c $HOME/certs/<i>xyz</i>-declad-cert.pem -k $HOME/certs/<i>xyz</i>-declad-key.pem <i>xyz</i>pro
 
 </pre>
 
@@ -192,9 +192,9 @@ Now test the authentication setup:
 * use the METACAT_SERVER_URL and RUCIO_HOME values in your start script to test:
 <pre> 
 . $HOME/packages/setup-env.sh
-spack load declad@2.0.4
-METACAT_SERVER_URL=value_from_start.sh  metacat auth whoami
-RUCIO_HOME=value_from_start.sh rucio whoami
+spack load declad@<i>2.0.4</i>
+METACAT_SERVER_URL=<i>value_from_start.sh</i>  metacat auth whoami
+RUCIO_HOME=<i>value_from_start.sh</i> rucio whoami
 </pre>
 (Use the version of declad you installed in the "spack load")
 Both should give your experiment production account name back.
@@ -206,16 +206,16 @@ We will use vi (or your favorite editor) to create a declad_config.yaml in the $
 Note that templates like "rel_path_pattern" in the config take metadata field names from
 the converted MetaCat metadata, not the SAM metadata field names.
  
-Exapmple contents below:
+Example contents below:
 
-### for xrootd remote drobpox
+### for xrootd remote dropbox
 
 <pre>
 
 # Format of Declad config file as concluded from perusing sources.
 
 debug_enabled: true              # debug messages in the log?
-default_category: "migrated"     # default metadata category for unexpeted uncategorized metadata attrs
+default_category: "migrated"     # default metadata category for unexpected uncategorized metadata attrs
 destination_root_path: "/a/b/c"  # path part of $dst_url for templates, below also $path in same
 destination_server: "host:port"  # host part of $dst_url for templates, below
 source_root_path: "/x/y"         # path part of $src_url for templates, below

@@ -12,7 +12,7 @@ Several points:
 The metadata extractor script is called with up to 50 filenames on its command line; its jobs is to generate a filename.json for
 each file it is given. 
 
-Example script:
+Example script (the referred to scripts "sam_cleanup" and "log_metadata" are left as an exercise) :
 ```
 #!/bin/sh
 
@@ -35,7 +35,7 @@ do
         case $fname in
         *.txt)      format=txt;;
         *.log)      format=log;  extra="$(log_metadata ${fname})";;        
-        *.art.root) format=art;  extra="$(sam_metadata_dumper ${fname} | cleanup)" ;;
+        *.art.root) format=art;  extra="$(sam_metadata_dumper ${fname} | sam_cleanup)" ;;
         *.root)     format=root;;
         esac
 

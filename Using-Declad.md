@@ -10,8 +10,8 @@ the service, browse the dropbox, and view the history of transferred files, etc.
 Although Declad will declare files to both SAM and Metacat/Rucio, it currently expects metadata files to be:
 * named filename.json for a given filename
 * valid JSON format
-* in SAM's metadata file format, and 
-* currently requires at least the following fields:
+* in eiter SAM's metadata format, or Metacat's
+* currently requires at least the following fields by default (list is now configurable):
   * file_size
   * checksum
   * runs

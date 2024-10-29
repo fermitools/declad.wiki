@@ -58,9 +58,23 @@ If there is an error with the gpg key, do `spack buildcache keys --install --tru
 
 For other installation options, see the bottom of this article.
 
+## "custom" directory
 
-## create a "custom" directory
-somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
+Either in the software package area, or in a local directory to the user account, 
+The two options are described below. 
+
+### configure software custom directory
+
+<pre>
+spack cd -i declad
+cd declad/custom
+ln -s dune.py __init__.py
+</pre>
+
+### create a "custom" directory
+
+If you're planning to make site-local customizations, you want to do this. 
+Somewhere you're putting such things make a "custom" directory, and copy the custom/dune.py from the
 spack package, like:
 <pre>
   mkdir custom

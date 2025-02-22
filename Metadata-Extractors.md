@@ -42,7 +42,7 @@ do
         # actually write metadata
         cat > ${fname}.json <<EOF
 {
-    "name": "$fname",
+    "name": "$(basename $fname)",
     "namespace": "hypotpro",
     "size": $fsize,
     "checksums": {"adler32": "$chksum"},

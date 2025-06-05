@@ -238,9 +238,11 @@ source_server: "host:port"       # host part of $src_url for templates, below, u
 copy_command_template:  "xrdcp $src_url $dst_url"                     # copy command 
 download_command_template: "xrdcp xrootd:$server$src_path $dst_path"  # metadata file download with $server $src_path, $dst_path
 delete_command_template: "xrdfs rm $path"                             # clean files out of Dropbox, with $server and $path 
-quarrantine_location: /tmp/quarantine                                 # location for files / metadata that don't match, etc.
+quarantine_location: /tmp/quarantine                                  # location for files / metadata that don't match, etc.
 
 create_dirs_command_template:   "xrdfs $server mkdir -p $path"
+
+min_file_size: 1000                                                   # minimum file size that declad will transfer, in bytes
 
 # uncomment these and change if you don't want these default values
 #history_db: history.sqlite                         # file to keep history
@@ -317,7 +319,9 @@ copy_command_template:  "xrdcp $src_url $dst_url"       # copy command
 download_command_template: "cp $src_path $dst_path"     # metadata file download command, with $server $src_path, $dst_path
 delete_command_template: "rm $path"                     # clean files out of Dropbox, with $server and $path 
 
-quarrantine_location: /tmp/quarantine                   # location for files / metadata that don't match, etc.
+quarantine_location: /tmp/quarantine                    # location for files / metadata that don't match, etc.
+
+min_file_size: 1000                                     # minimum file size that declad will transfer, in bytes
 
 # uncomment these and change if you don't want these default values
 #history_db: history.sqlite                         # file to keep history
